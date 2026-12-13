@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://5pbh2q3g2klq"]
+
+[ext_resource type="PackedScene" uid="uid://8l8k0e0vxbb6" path="res://Scenes/play_button.tscn" id="1_p3fck"]
+[ext_resource type="Script" uid="uid://bm11t2um85ipv" path="res://Scripts/play_button.gd" id="2_4gxqj"]
+[ext_resource type="PackedScene" uid="uid://cugctebl1f3l0" path="res://Scenes/quit_button.tscn" id="3_twnyg"]
+[ext_resource type="Script" uid="uid://ogq6x7fet8er" path="res://Scripts/quit_button.gd" id="4_55kwv"]
+
+[node name="TitleScreen" type="Control" unique_id=1321793716]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1587391415]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2102002145]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Title" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=2090779768]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "TITLE SCREEN"
+fit_content = true
+autowrap_mode = 0
+
+[node name="PlayButton" parent="PanelContainer/VBoxContainer" unique_id=728260297 instance=ExtResource("1_p3fck")]
+layout_mode = 2
+script = ExtResource("2_4gxqj")
+
+[node name="QuitButton" parent="PanelContainer/VBoxContainer" unique_id=579799627 instance=ExtResource("3_twnyg")]
+layout_mode = 2
+script = ExtResource("4_55kwv")
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/PlayButton" to="PanelContainer/VBoxContainer/PlayButton" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/QuitButton" to="PanelContainer/VBoxContainer/PlayButton" method="_on_quit_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/QuitButton" to="PanelContainer/VBoxContainer/QuitButton" method="_on_pressed"]

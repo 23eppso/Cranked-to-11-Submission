@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bv6d4gv4x6lwb"]
+
+[ext_resource type="Texture2D" uid="uid://c3ynl0c246f01" path="res://Sprites/Cranked To 11 Assets/Terrain/TileMap.png" id="1_8ffim"]
+[ext_resource type="PackedScene" uid="uid://c1bb347dwketm" path="res://Scenes/killzone.tscn" id="2_xfk5q"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u7krg"]
+texture = ExtResource("1_8ffim")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mlksm"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_u7krg")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mlksm"]
+distance = -146.0
+
+[node name="Level 1" type="TileMap" unique_id=636230603]
+tile_set = SubResource("TileSet_mlksm")
+format = 2
+layer_0/tile_data = PackedInt32Array(196604, 65536, 0, 196605, 131072, 0, 196606, 0, 0, 196607, 65536, 0, 131072, 131072, 0, 131073, 0, 0, 131074, 65536, 0, 131075, 131072, 0, 131076, 0, 0, 196602, 131072, 0, 196603, 0, 0, 196600, 0, 0, 196601, 65536, 0, 131077, 65536, 0, 131078, 131072, 0, 131079, 0, 0, 131080, 65536, 0, 131081, 131072, 0, 131082, 0, 0, 131083, 65536, 0, 131084, 131072, 0, 196597, 0, 0, 196598, 65536, 0, 196599, 131072, 0, 196594, 0, 0, 196595, 65536, 0, 196596, 131072, 0, 131100, 131072, 0, 131087, 0, 0, 131088, 65536, 0, 131089, 131072, 0, 131092, 0, 0, 131093, 65536, 0, 131094, 131072, 0, 131098, 0, 0, 131099, 65536, 0, 262194, 0, 0, 262195, 65536, 0, 262196, 131072, 0, 65589, 196608, 0, 65590, 196608, 0, 65591, 196608, 0, -131014, 196608, 0, -131013, 196608, 0, -131012, 196608, 0, -327627, 196608, 0, -327626, 196608, 0, -327625, 196608, 0, -524230, 196608, 0, -524229, 196608, 0, -524228, 196608, 0, -720841, 196608, 0, -720842, 196608, 0, -720843, 196608, 0, -917446, 196608, 0, -917445, 196608, 0, -917444, 196608, 0, -917443, 196608, 0, -917442, 196608, 0, -917441, 196608, 0, -917440, 196608, 0, -917439, 196608, 0, -917438, 196608, 0, -917431, 196608, 0, -917430, 196608, 0, -917429, 196608, 0, -917428, 196608, 0, -917432, 196608, 0, -327650, 0, 0, -327649, 65536, 0, 131105, 0, 0, 131106, 65536, 0, -458717, 0, 0, -196573, 0, 0, -458716, 65536, 0, -196572, 65536, 0, 65573, 0, 0, 65574, 65536, 0, -589784, 0, 0, -589783, 65536, 0, 41, 0, 0, 42, 65536, 0, -327648, 131072, 0, 131107, 131072, 0, -458715, 131072, 0, -196571, 131072, 0, 65575, 131072, 0, -589782, 131072, 0, 43, 131072, 0)
+
+[node name="killzone" parent="." unique_id=1026951637 instance=ExtResource("2_xfk5q")]
+position = Vector2(0, 6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=627370222]
+position = Vector2(1, -27)
+shape = SubResource("WorldBoundaryShape2D_mlksm")

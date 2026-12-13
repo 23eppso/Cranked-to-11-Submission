@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bk2ayywmbhcyn"]
+
+[ext_resource type="Script" uid="uid://carba0noogmu3" path="res://Scripts/Exit.gd" id="1_04yja"]
+[ext_resource type="Texture2D" uid="uid://cr31l0bc68xap" path="res://Sprites/Cranked To 11 Assets/Placeholders/pngtree-wooden-door-vector-illustration-isolated-png-image_14621133.png" id="1_vhj0n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_amx8r"]
+size = Vector2(25, 38)
+
+[node name="Exit" type="Node2D" unique_id=1597483288]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1745987606]
+script = ExtResource("1_04yja")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=221688566]
+position = Vector2(2.5, 4)
+shape = SubResource("RectangleShape2D_amx8r")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1382286426]
+position = Vector2(1.999999, 3.8750029)
+scale = Vector2(0.025199996, 0.017500006)
+texture = ExtResource("1_vhj0n")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://cugctebl1f3l0"]
+
+[node name="QuitButton" type="Button" unique_id=579799627]
+text = "QUIT"

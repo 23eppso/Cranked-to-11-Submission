@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://c1ju7cjjjcnct"]
+
+[ext_resource type="Texture2D" uid="uid://cduv1dm62wbbk" path="res://Sprites/Cranked To 11 Assets/MainDialNeedle.png" id="1_m1tje"]
+[ext_resource type="Script" uid="uid://bbf7hdyvpqchx" path="res://Scripts/dial_needle.gd" id="2_qpmww"]
+[ext_resource type="Texture2D" uid="uid://ds0hf44ab2n55" path="res://Sprites/Cranked To 11 Assets/MainDial.png" id="2_sbknk"]
+[ext_resource type="Texture2D" uid="uid://5gg4awo604iu" path="res://Sprites/Cranked To 11 Assets/DialColours.png" id="3_qpmww"]
+
+[node name="Dial" type="Node2D" unique_id=13392030]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1044605245]
+offset_left = -86.0
+offset_top = -35.0
+offset_right = 183.0
+offset_bottom = 108.0
+color = Color(0, 0, 0, 1)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1844622425]
+offset_left = 18.0
+offset_top = 5.0
+offset_right = 82.0
+offset_bottom = 69.0
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1324212809]
+transparent_bg = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(64, 64)
+render_target_update_mode = 4
+
+[node name="DialSmol" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=168768993]
+position = Vector2(32, 32)
+
+[node name="Dial Needle" type="Sprite2D" parent="SubViewportContainer/SubViewport/DialSmol" unique_id=14402751 node_paths=PackedStringArray("dial_smol")]
+z_index = 1
+rotation = -0.5235988
+scale = Vector2(1, 3)
+texture = ExtResource("1_m1tje")
+offset = Vector2(0, -3)
+script = ExtResource("2_qpmww")
+dial_smol = NodePath("..")
+
+[node name="Dial Body" type="Sprite2D" parent="SubViewportContainer/SubViewport/DialSmol" unique_id=646114665]
+texture = ExtResource("2_sbknk")
+
+[node name="Dial Ring" type="Sprite2D" parent="SubViewportContainer/SubViewport/DialSmol" unique_id=425421139]
+position = Vector2(4, -4)
+texture = ExtResource("3_qpmww")
+
+[node name="Buffer" type="Timer" parent="SubViewportContainer/SubViewport/DialSmol" unique_id=1430008211]
+wait_time = 3.0
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=609714047]
+position = Vector2(50, 37)
+scale = Vector2(3, 3)
+zoom = Vector2(5, 5)
+
+[connection signal="timeout" from="SubViewportContainer/SubViewport/DialSmol/Buffer" to="SubViewportContainer/SubViewport/DialSmol/Dial Needle" method="_on_buffer_timeout"]

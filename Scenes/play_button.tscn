@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://8l8k0e0vxbb6"]
+
+[node name="PlayButton" type="Button" unique_id=728260297]
+text = "PLAY"
